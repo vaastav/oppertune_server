@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package oppertune;
+
+service OppertuneService {
+    // Create a new tuning instance
+    rpc CreateInstance(CreateInstanceRequest) returns (CreateInstanceResponse);
+
+    // Fetch a new configuration
+    rpc Predict(PredictRequest) returns (PredictResponse);
+
+    // Report reward for a configuration
+    rpc ReportReward(RewardRequest) returns (RewardResponse);
+}
+
+message ParamDef {
+    string name = 1;
+    // one of: "categorical", "integer", "real"
+    string type = 2;
+    // For categorical only:
+    repeated string categories = 3;
+    string initial_val = 4;
+    // For numeric:
+    double min = 5;
+    double max = 6;
+    double step = 7;
+  }
+  
+  message CreateInstanceRequest {
+    string instance_name = 1;
+    repeated ParamDef params = 2;
+  }
+  
+  message CreateInstanceResponse {
+    string instance_name = 1;
+    bool success = 2;
+    string message = 3;
+  }
+  
+  message PredictRequest {
+    string instance_name = 1;
+  }
+  
+  message PredictResponse {
+    string instance_name = 1;
+    string request_id = 2;
+    string config_json = 3;
+  }
+  
+  message RewardRequest {
+    string instance_name = 1;
+    string request_id = 2;
+    double reward = 3;
+  }
+  
+  message RewardResponse {
+    bool ok = 1;
+    string message = 2;
+  }
