@@ -9,6 +9,8 @@ from oppertune.algorithms.hybrid_solver import HybridSolver
 from oppertune.core.values import Categorical, Integer, Real
 
 _tuning_instances = {}
+_best_configs = {}
+_all_configs = {}
 
 class OppertuneService(oppertune_pb2_grpc.OppertuneServiceServicer):
     
@@ -25,6 +27,8 @@ class OppertuneService(oppertune_pb2_grpc.OppertuneServiceServicer):
                 return oppertune_pb2.CreateInstanceResponse(instance_name=request.instance_name, success=False, message=f"Unknown parameter type: {p.type}")
         solver = HybridSolver(parameters=params, categorical_algorithm="exponential_weights_slates", numerical_algorithm="bluefin")
         _tuning_instances[request.instance_name] = solver
+        _best_configs[request.instance_name] = None
+        _all_configs[request.instance_name] = {}
 
         return oppertune_pb2.CreateInstanceResponse(instance_name=request.instance_name, success=True, message="Instance created")
 
@@ -36,7 +40,10 @@ class OppertuneService(oppertune_pb2_grpc.OppertuneServiceServicer):
             return oppertune_pb2.PredictResponse()
 
         config, req_id = inst.predict()
-        return oppertune_pb2.PredictResponse(instance_name=request.instance_name, request_id=req_id, config_json=json.dumps(config))
+        json_conf = json.dumps(config)
+        inst_confs = _all_configs[request.instance_name]
+        inst_confs[req_id] = json_conf
+        return oppertune_pb2.PredictResponse(instance_name=request.instance_name, request_id=req_id, config_json=json_conf)
 
     def ReportReward(self, request, context):
         inst = _tuning_instances.get(request.instance_name)
@@ -47,9 +54,35 @@ class OppertuneService(oppertune_pb2_grpc.OppertuneServiceServicer):
         try:
             inst.store_reward(request.request_id, request.reward)
             inst.set_reward(request.reward)
+            best_conf = _best_configs.get(request.instance_name)
+            if best_conf is None:
+                _best_configs[request.instance_name] = (request.request_id, request.reward)
+            else:
+                rid, score = best_conf
+                if request.reward > score:
+                    _best_configs[request.instance_name] = (request.request_id, request.reward)
             return oppertune_pb2.RewardResponse(ok=True, message="Reward recorded")
         except Exception as e:
             return oppertune_pb2.RewardResponse(ok=False, message=str(e))
+
+    def GetBestConfiguration(self, request, context):
+        inst = _tuning_instances.get(request.instance_name)
+        if not inst:
+            context.set_code(grpc.StatusCode.NOT_FOUND)
+            context.set_details("Instance not found")
+            return oppertune_pb2.BestConfigurationResponse(has_result=False, score=-1.0, config_json="")
+        best = _best_configs[request.instance_name]
+        if best is None:
+            context.set_code(grpc.StatusCode.NOT_FOUND)
+            context.set_details("No configuration found")
+            return oppertune_pb2.BestConfigurationResponse(has_result=False, score=-1.0, config_json="")
+        try:
+            rid, score = best
+            confs = _all_configs[request.instance_name]
+            best_conf = confs[rid]
+            return oppertune_pb2.BestConfigurationResponse(has_result=True, score=score, config_json=best_conf)
+        except Exception as e:
+            return oppertune_pb2.BestConfigurationResponse(has_result=False, score=-1.0, config_json="")
 
 def serve():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))

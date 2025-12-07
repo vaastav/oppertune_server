@@ -51,6 +51,14 @@ def get_config_and_report(stub):
     ))
     print("ReportReward:", r)
     
+def get_best_config(stub):
+    inst = "my_service"
+    p = stub.GetBestConfiguration(oppertune_pb2.BestConfigurationRequest(instance_name=inst))
+    if p.has_result:
+        print("Best score was: ", p.score)
+        print(p.config_json)
+    else:
+        print("Did not find any configuration")
 
 def main():
     channel = grpc.insecure_channel("localhost:5005")
@@ -58,9 +66,18 @@ def main():
 
     make_instance(stub)
 
+    # Should return no config
+    try:
+        get_best_config(stub)
+    except Exception as e:
+        print(e)
+
     # Example loop
     for _ in range(50):
         get_config_and_report(stub)
+
+    # Should return the best config
+    get_best_config(stub)
 
 if __name__ == '__main__':
     main()

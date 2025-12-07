@@ -11,6 +11,9 @@ service OppertuneService {
 
     // Report reward for a configuration
     rpc ReportReward(RewardRequest) returns (RewardResponse);
+
+    // Returns the best configuration
+    rpc GetBestConfiguration (BestConfigurationRequest) returns (BestConfigurationResponse);
 }
 
 message ParamDef {
@@ -56,4 +59,14 @@ message ParamDef {
   message RewardResponse {
     bool ok = 1;
     string message = 2;
+  }
+
+  message BestConfigurationRequest {
+    string instance_name = 1;
+  }
+
+  message BestConfigurationResponse {
+    string config_json = 1;
+    double score = 2;
+    bool has_result = 3;
   }

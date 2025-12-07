@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0foppertune.proto\x12\toppertune\"w\n\x08ParamDef\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0c\n\x04type\x18\x02 \x01(\t\x12\x12\n\ncategories\x18\x03 \x03(\t\x12\x13\n\x0binitial_val\x18\x04 \x01(\t\x12\x0b\n\x03min\x18\x05 \x01(\x01\x12\x0b\n\x03max\x18\x06 \x01(\x01\x12\x0c\n\x04step\x18\x07 \x01(\x01\"S\n\x15\x43reateInstanceRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12#\n\x06params\x18\x02 \x03(\x0b\x32\x13.oppertune.ParamDef\"Q\n\x16\x43reateInstanceResponse\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12\x0f\n\x07success\x18\x02 \x01(\x08\x12\x0f\n\x07message\x18\x03 \x01(\t\"\'\n\x0ePredictRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\"Q\n\x0fPredictResponse\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12\x12\n\nrequest_id\x18\x02 \x01(\t\x12\x13\n\x0b\x63onfig_json\x18\x03 \x01(\t\"J\n\rRewardRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12\x12\n\nrequest_id\x18\x02 \x01(\t\x12\x0e\n\x06reward\x18\x03 \x01(\x01\"-\n\x0eRewardResponse\x12\n\n\x02ok\x18\x01 \x01(\x08\x12\x0f\n\x07message\x18\x02 \x01(\t2\xf0\x01\n\x10OppertuneService\x12U\n\x0e\x43reateInstance\x12 .oppertune.CreateInstanceRequest\x1a!.oppertune.CreateInstanceResponse\x12@\n\x07Predict\x12\x19.oppertune.PredictRequest\x1a\x1a.oppertune.PredictResponse\x12\x43\n\x0cReportReward\x12\x18.oppertune.RewardRequest\x1a\x19.oppertune.RewardResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0foppertune.proto\x12\toppertune\"w\n\x08ParamDef\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0c\n\x04type\x18\x02 \x01(\t\x12\x12\n\ncategories\x18\x03 \x03(\t\x12\x13\n\x0binitial_val\x18\x04 \x01(\t\x12\x0b\n\x03min\x18\x05 \x01(\x01\x12\x0b\n\x03max\x18\x06 \x01(\x01\x12\x0c\n\x04step\x18\x07 \x01(\x01\"S\n\x15\x43reateInstanceRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12#\n\x06params\x18\x02 \x03(\x0b\x32\x13.oppertune.ParamDef\"Q\n\x16\x43reateInstanceResponse\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12\x0f\n\x07success\x18\x02 \x01(\x08\x12\x0f\n\x07message\x18\x03 \x01(\t\"\'\n\x0ePredictRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\"Q\n\x0fPredictResponse\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12\x12\n\nrequest_id\x18\x02 \x01(\t\x12\x13\n\x0b\x63onfig_json\x18\x03 \x01(\t\"J\n\rRewardRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\x12\x12\n\nrequest_id\x18\x02 \x01(\t\x12\x0e\n\x06reward\x18\x03 \x01(\x01\"-\n\x0eRewardResponse\x12\n\n\x02ok\x18\x01 \x01(\x08\x12\x0f\n\x07message\x18\x02 \x01(\t\"1\n\x18\x42\x65stConfigurationRequest\x12\x15\n\rinstance_name\x18\x01 \x01(\t\"S\n\x19\x42\x65stConfigurationResponse\x12\x13\n\x0b\x63onfig_json\x18\x01 \x01(\t\x12\r\n\x05score\x18\x02 \x01(\x01\x12\x12\n\nhas_result\x18\x03 \x01(\x08\x32\xd3\x02\n\x10OppertuneService\x12U\n\x0e\x43reateInstance\x12 .oppertune.CreateInstanceRequest\x1a!.oppertune.CreateInstanceResponse\x12@\n\x07Predict\x12\x19.oppertune.PredictRequest\x1a\x1a.oppertune.PredictResponse\x12\x43\n\x0cReportReward\x12\x18.oppertune.RewardRequest\x1a\x19.oppertune.RewardResponse\x12\x61\n\x14GetBestConfiguration\x12#.oppertune.BestConfigurationRequest\x1a$.oppertune.BestConfigurationResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -45,6 +45,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_REWARDREQUEST']._serialized_end=517
   _globals['_REWARDRESPONSE']._serialized_start=519
   _globals['_REWARDRESPONSE']._serialized_end=564
-  _globals['_OPPERTUNESERVICE']._serialized_start=567
-  _globals['_OPPERTUNESERVICE']._serialized_end=807
+  _globals['_BESTCONFIGURATIONREQUEST']._serialized_start=566
+  _globals['_BESTCONFIGURATIONREQUEST']._serialized_end=615
+  _globals['_BESTCONFIGURATIONRESPONSE']._serialized_start=617
+  _globals['_BESTCONFIGURATIONRESPONSE']._serialized_end=700
+  _globals['_OPPERTUNESERVICE']._serialized_start=703
+  _globals['_OPPERTUNESERVICE']._serialized_end=1042
 # @@protoc_insertion_point(module_scope)
