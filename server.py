@@ -50,6 +50,7 @@ class OppertuneService(oppertune_pb2_grpc.OppertuneServiceServicer):
         if not inst:
             context.set_code(grpc.StatusCode.NOT_FOUND)
             context.set_details("Instance not found")
+            print("Instance not found")
             return oppertune_pb2.RewardResponse(ok=False, message="Instance not found")
         try:
             inst.store_reward(request.request_id, request.reward)
@@ -63,6 +64,7 @@ class OppertuneService(oppertune_pb2_grpc.OppertuneServiceServicer):
                     _best_configs[request.instance_name] = (request.request_id, request.reward)
             return oppertune_pb2.RewardResponse(ok=True, message="Reward recorded")
         except Exception as e:
+            print("Report Reward exception:", str(e))
             return oppertune_pb2.RewardResponse(ok=False, message=str(e))
 
     def GetBestConfiguration(self, request, context):
